@@ -1,0 +1,6 @@
+{
+  "name": "LEVELUP",
+  "description": "Personal development operating system for building skills, completing missions, tracking measurable progress, and analyzing productivity patterns.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,53 @@
+-- =============================================================================
+-- Migration: Drop duplicate unique indexes on public.users
+-- Status: PREPARED — NOT YET EXECUTED
+-- =============================================================================
+-- Finding:
+--   public.users currently carries two redundant manual UNIQUE indexes that
+--   duplicate constraint-backed UNIQUE constraints on the exact same columns:
+--
+--     1. users_email_idx        (constraint_name IS NULL)       -- DROP
+--        users_email_unique     (constraint_type = 'u')          -- KEEP
+--
+--     2. users_firebase_uid_idx (constraint_name IS NULL)       -- DROP
+--        users_firebase_uid_unique (constraint_type = 'u')       -- KEEP
+--
+--   Keeping only the constraint-backed unique indexes reduces write amplification
+--   and index storage with zero loss of uniqueness enforcement.
+--
+-- Pre-checks (REQUIRED before running):
+--   1. Create an on-demand Cloud SQL backup/snapshot in GCP Console and record
+--      its backup ID.
+--   2. Run during a low-traffic window.
+--   3. Execute statements OUTSIDE an explicit BEGIN/COMMIT transaction block
+--      because DROP INDEX CONCURRENTLY cannot run inside a transaction.
+--   4. Confirm the two constraint-backed unique constraints exist:
+--
+--        SELECT conname, contype
+--        FROM pg_constraint
+--        WHERE conrelid = 'public.users'::regclass
+--          AND conname IN ('users_email_unique', 'users_firebase_uid_unique');
+--
+--   5. After applying this migration, remove the two redundant uniqueIndex()
+--      lines in src/db/schema.ts (users_email_idx, users_firebase_uid_idx) so
+--      Drizzle schema definitions stay aligned with PostgreSQL.
+-- =============================================================================
+
+-- Forward Migration (run individually, outside a transaction):
+DROP INDEX CONCURRENTLY IF EXISTS public.users_email_idx;
+DROP INDEX CONCURRENTLY IF EXISTS public.users_firebase_uid_idx;
+
+-- Post-check:
+--   SELECT indexname, indexdef
+--   FROM pg_indexes
+--   WHERE schemaname = 'public' AND tablename = 'users'
+--   ORDER BY indexname;
+
+-- =============================================================================
+-- Rollback (run individually, outside a transaction):
+-- =============================================================================
+-- CREATE UNIQUE INDEX CONCURRENTLY IF NOT EXISTS users_email_idx
+--   ON public.users USING btree (email);
+--
+-- CREATE UNIQUE INDEX CONCURRENTLY IF NOT EXISTS users_firebase_uid_idx
+--   ON public.users USING btree (firebase_uid);

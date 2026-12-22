@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Production build outputs
+dist/
+coverage/
+
+# Environment & secret files (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Temporary browser verification, test & cookie artifacts
+.playwright-cli/
+*.cookies
+*.log
+npm-debug.log*
+.DS_Store
+
+# Editor metadata
+.vscode/
+.idea/

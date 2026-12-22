@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Fonts */
+  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Dark Graphite Palette */
+  --color-canvas: #0B0D11;
+  --color-surface: #12151C;
+  --color-surface-raised: #171B24;
+  --color-surface-hover: #1C212C;
+  --color-line: #232836;
+  --color-line-strong: #2F3647;
+
+  /* Text Hierarchy */
+  --color-ink: #ECEFF4;
+  --color-ink-secondary: #A0A8B8;
+  --color-ink-muted: #70798C;
+
+  /* Accents & Semantic States */
+  --color-accent: #3B82F6;
+  --color-accent-hover: #60A5FA;
+  --color-accent-subtle: rgba(59, 130, 246, 0.12);
+  --color-success: #34B37E;
+  --color-success-subtle: rgba(52, 179, 126, 0.12);
+  --color-warning: #D99B3D;
+  --color-warning-subtle: rgba(217, 155, 61, 0.12);
+  --color-danger: #DC6262;
+  --color-danger-subtle: rgba(220, 98, 98, 0.12);
+}
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #0B0D11;
+  --bg-surface: #12151C;
+  --bg-surface-raised: #171B24;
+  --border-line: #232836;
+  --text-primary: #ECEFF4;
+  --text-secondary: #A0A8B8;
+  --text-muted: #70798C;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    letter-spacing: 0.005em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: #3B82F6;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #3B82F6;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle engineering scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232836;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2F3647;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
